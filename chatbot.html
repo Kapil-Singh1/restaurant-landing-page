@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="chat-container">
+        <div class="chat-header">
+            <img src="ji.jpg" alt="Bot Image" width="30" height="30" style="border-radius:50%; margin-right:10px;">
+            AI Chatbot
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+            <!-- Messages will appear here -->
+            <div class="bot message">
+                <img src="ji.jpg" width="25" height="25" style="border-radius:50%; margin-right:8px;">
+                Hello! I am your AI chatbot. How can I help you today?
+            </div>
+        </div>
+
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Type your message...">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Attach Enter key listener when page loads
+        var inputBox = document.getElementById('user-input');
+        inputBox.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {  // Check if Enter key is pressed
+                event.preventDefault();   // Prevent default action
+                sendMessage();            // Call the sendMessage function
+            }
+        });
+
+        function sendMessage() {
+            var message = inputBox.value.trim();
+            if(message === '') return;
+
+            var chatMessages = document.getElementById('chat-messages');
+
+            // Add user message
+            var userMessage = document.createElement('div');
+            userMessage.classList.add('message', 'user');
+            userMessage.innerHTML = '<img src="user.jpg" width="25" height="25" style="border-radius:50%; margin-right:8px;"> ' + message;
+            chatMessages.appendChild(userMessage);
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            inputBox.value = '';
+
+            // Bot reply
+            var botMessage = document.createElement('div');
+            botMessage.classList.add('message', 'bot');
+            botMessage.innerHTML = '<img src="ji.jpg" width="25" height="25" style="border-radius:50%; margin-right:8px;"> I am just a simple bot. You said: ' + message;
+            chatMessages.appendChild(botMessage);
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+    </script>
+
+</body>
+</html>
